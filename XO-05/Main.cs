@@ -11,6 +11,7 @@ using System.Threading;
 using MELSECNETH_Lib;
 using PlcConnection.NetH.Core;
 using PlcConnection.NetH.Infrastructure;
+using XO_05;
 
 
 
@@ -85,8 +86,7 @@ namespace XO_05
 
 
             var conn = new PlcConnection.NetH.Infrastructure.NetHConnection(_defaultArgument.NetworkNo, _defaultArgument.StationNo);
-            PlcConnectionManager.Instance.Initialize(conn);
-            PlcConnectionManager.Instance.ConnectionStatusChanged += OnInitialPlcConnectionStatusChanged;
+            PlcConnectionManager.Initialize(conn);
 
             //// 程式一啟動就進行連線
             //PlcConnectionManager.Initialize(1, 1); // 使用預設值

@@ -1,1 +1,40 @@
-C:\Users\User\Desktop\XO-05_0803\PlcConnection.NetH\obj\Debug\PlcConnection.NetH.csprojResolveAssemblyReference.cache
+C:\Users\User\Desktop\XO-05_07291520\PlcConnection.NetH\bin\Debug\PlcConnection.NetH.dll
+C:\Users\User\Desktop\XO-05_07291520\PlcConnection.NetH\bin\Debug\PlcConnection.NetH.pdb
+C:\Users\User\Desktop\XO-05_07291520\PlcConnection.NetH\obj\Debug\PlcConnection.NetH.dll
+C:\Users\User\Desktop\XO-05_07291520\PlcConnection.NetH\obj\Debug\PlcConnection.NetH.pdb
+C:\Users\User\Desktop\XO-05_07291520\PlcConnection.NetH\obj\Debug\PlcConnection.NetH.csprojResolveAssemblyReference.cache
+C:\Users\User\Desktop\XO-05_07291520\PlcConnection.NetH\bin\Debug\MELSECNETH_Lib.dll
+C:\Users\User\Desktop\XO-05_07291520\PlcConnection.NetH\bin\Debug\MELSECNETH_Lib.pdb
+C:\Users\User\Desktop\XO-05_07291520\PlcConnection.NetH\bin\Debug\MELSECNETH_Lib.xml
+C:\Documents and Settings\Administrator\桌面\XO-05_0801\PlcConnection.NetH\bin\Debug\PlcConnection.NetH.dll
+C:\Documents and Settings\Administrator\桌面\XO-05_0801\PlcConnection.NetH\bin\Debug\PlcConnection.NetH.pdb
+C:\Documents and Settings\Administrator\桌面\XO-05_0801\PlcConnection.NetH\bin\Debug\MELSECNETH_Lib.dll
+C:\Documents and Settings\Administrator\桌面\XO-05_0801\PlcConnection.NetH\bin\Debug\MELSECNETH_Lib.pdb
+C:\Documents and Settings\Administrator\桌面\XO-05_0801\PlcConnection.NetH\bin\Debug\MELSECNETH_Lib.xml
+C:\Documents and Settings\Administrator\桌面\XO-05_0801\PlcConnection.NetH\obj\Debug\ResolveAssemblyReference.cache
+C:\Documents and Settings\Administrator\桌面\XO-05_0801\PlcConnection.NetH\obj\Debug\PlcConnection.NetH.dll
+C:\Documents and Settings\Administrator\桌面\XO-05_0801\PlcConnection.NetH\obj\Debug\PlcConnection.NetH.pdb
+C:\Documents and Settings\Administrator\桌面\XO-05_0801_1530\PlcConnection.NetH\bin\Debug\PlcConnection.NetH.dll
+C:\Documents and Settings\Administrator\桌面\XO-05_0801_1530\PlcConnection.NetH\bin\Debug\PlcConnection.NetH.pdb
+C:\Documents and Settings\Administrator\桌面\XO-05_0801_1530\PlcConnection.NetH\bin\Debug\MELSECNETH_Lib.dll
+C:\Documents and Settings\Administrator\桌面\XO-05_0801_1530\PlcConnection.NetH\bin\Debug\MELSECNETH_Lib.pdb
+C:\Documents and Settings\Administrator\桌面\XO-05_0801_1530\PlcConnection.NetH\bin\Debug\MELSECNETH_Lib.xml
+C:\Documents and Settings\Administrator\桌面\XO-05_0801_1530\PlcConnection.NetH\obj\Debug\ResolveAssemblyReference.cache
+C:\Documents and Settings\Administrator\桌面\XO-05_0801_1530\PlcConnection.NetH\obj\Debug\PlcConnection.NetH.dll
+C:\Documents and Settings\Administrator\桌面\XO-05_0801_1530\PlcConnection.NetH\obj\Debug\PlcConnection.NetH.pdb
+C:\Users\MingHui\Desktop\XO-05_0801_1530\PlcConnection.NetH\bin\Debug\PlcConnection.NetH.dll
+C:\Users\MingHui\Desktop\XO-05_0801_1530\PlcConnection.NetH\bin\Debug\PlcConnection.NetH.pdb
+C:\Users\MingHui\Desktop\XO-05_0801_1530\PlcConnection.NetH\bin\Debug\MELSECNETH_Lib.dll
+C:\Users\MingHui\Desktop\XO-05_0801_1530\PlcConnection.NetH\bin\Debug\MELSECNETH_Lib.pdb
+C:\Users\MingHui\Desktop\XO-05_0801_1530\PlcConnection.NetH\bin\Debug\MELSECNETH_Lib.xml
+C:\Users\MingHui\Desktop\XO-05_0801_1530\PlcConnection.NetH\obj\Debug\PlcConnection.NetH.csprojResolveAssemblyReference.cache
+C:\Users\MingHui\Desktop\XO-05_0801_1530\PlcConnection.NetH\obj\Debug\PlcConnection.NetH.dll
+C:\Users\MingHui\Desktop\XO-05_0801_1530\PlcConnection.NetH\obj\Debug\PlcConnection.NetH.pdb
+C:\Users\User\Desktop\XO-05_0804\PlcConnection.NetH\bin\Debug\PlcConnection.NetH.dll
+C:\Users\User\Desktop\XO-05_0804\PlcConnection.NetH\bin\Debug\PlcConnection.NetH.pdb
+C:\Users\User\Desktop\XO-05_0804\PlcConnection.NetH\bin\Debug\MELSECNETH_Lib.dll
+C:\Users\User\Desktop\XO-05_0804\PlcConnection.NetH\bin\Debug\MELSECNETH_Lib.pdb
+C:\Users\User\Desktop\XO-05_0804\PlcConnection.NetH\bin\Debug\MELSECNETH_Lib.xml
+C:\Users\User\Desktop\XO-05_0804\PlcConnection.NetH\obj\Debug\PlcConnection.NetH.csprojResolveAssemblyReference.cache
+C:\Users\User\Desktop\XO-05_0804\PlcConnection.NetH\obj\Debug\PlcConnection.NetH.dll
+C:\Users\User\Desktop\XO-05_0804\PlcConnection.NetH\obj\Debug\PlcConnection.NetH.pdb

@@ -11,8 +11,7 @@
     <RootNamespace>XO_05</RootNamespace>
     <AssemblyName>XO-05</AssemblyName>
     <TargetFrameworkVersion>v4.0</TargetFrameworkVersion>
-    <TargetFrameworkProfile>
-    </TargetFrameworkProfile>
+    <TargetFrameworkProfile>Client</TargetFrameworkProfile>
     <FileAlignment>512</FileAlignment>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|x86' ">
@@ -108,8 +107,9 @@
     <Compile Include="PagesList.cs" />
     <Compile Include="PageTools.cs" />
     <Compile Include="PlcConnectionManager.cs" />
+    <Compile Include="PlcDataReader.cs" />
+    <Compile Include="PlcDataWriter.cs" />
     <Compile Include="PlcMappingInfo.cs" />
-    <Compile Include="PlcPollingEngine.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <EmbeddedResource Include="Main.resx">
@@ -145,9 +145,7 @@
     <Compile Include="Properties\Resources.Designer.cs">
       <AutoGen>True</AutoGen>
       <DependentUpon>Resources.resx</DependentUpon>
-      <DesignTime>True</DesignTime>
     </Compile>
-    <None Include="app.config" />
     <None Include="Properties\Settings.settings">
       <Generator>SettingsSingleFileGenerator</Generator>
       <LastGenOutput>Settings.Designer.cs</LastGenOutput>

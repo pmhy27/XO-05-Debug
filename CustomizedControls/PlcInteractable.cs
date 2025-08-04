@@ -1,125 +1,106 @@
-﻿using system;
-using system.collections.generic;
-using system.linq;
-using system.text;
-using plcconnection.neth.core;
-using plcconnection.neth.infrastructure;
-using system.componentmodel;
-using system.windows.forms;
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using XO_05;
+using System.ComponentModel;
+using System.Windows.Forms;
 
-namespace customizedcontrols
+namespace CustomizedControls
 {
-    public class plcinteractable : usercontrol
+    public  class PlcInteractable : UserControl
     {
 
-        private readonly list<string> _subscribedkeys = new list<string>();
+        #region
+        protected  PLCBuffer[] _readPlcBuffers = new PLCBuffer[0];
+        protected  PLCBuffer[] _writePlcBuffers = new PLCBuffer[0];
+        #endregion
 
-        [category("plc"), description("設定此元件關聯的 plc 點位 key (例如 d100, m50)。第一個 key 通常是主要控制值。")]
-        // 為了能在設計器中方便地編輯字串列表，需要一個自訂的 typeconverter，
-        // 為了簡化，我們先假設在程式碼中設定。
-        public string[] plckeys
+
+        // ===== 可直接在屬性視窗展開與編輯 =====
+        [Category("PLC"), Description("PLC 讀取緩衝區"),
+         DesignerSerializationVisibility(DesignerSerializationVisibility.Content)]
+        public virtual PLCBuffer[] ReadPlcBuffers
         {
-            get { return _subscribedkeys.toarray(); }
+            get { return _readPlcBuffers; }
+            set {
+                    _readPlcBuffers = value ?? new PLCBuffer[0];
+                    ReadBufferCount = _readPlcBuffers.Length;
+                }
+        }
+
+        [Category("PLC"), Description("PLC 寫入緩衝區"),
+         DesignerSerializationVisibility(DesignerSerializationVisibility.Content)]
+        public virtual PLCBuffer[] WritePlcBuffers
+        {
+            get { return _writePlcBuffers; }
+            set 
+            {
+                _writePlcBuffers = value ?? new PLCBuffer[0];
+                WriteBufferCount = _writePlcBuffers.Length;
+            }
+        }
+
+        // ===== 讓設計師先決定「筆數」，再展開填值 =====
+        private int _readCount;
+        [Category("PLC"), Description("讀取緩衝區筆數")]
+        public int ReadBufferCount
+        {
+            get { return _readCount; }
             set
             {
-                _subscribedkeys.clear();
-                if (value != null)
+                if (value < 0) return;
+                if (value != _readCount)
                 {
-                    _subscribedkeys.addrange(value);
-                }
-                // 當 keys 改變時，重新註冊並觸發一次初始更新
-                if (!this.designmode)
-                {
-                    registerwithrepository();
-                    initialupdate();
+                    _readCount = value;
+                    ReadPlcBuffers = ResizeArray(_readPlcBuffers, value);
                 }
             }
         }
 
-        public plcinteractable()
+        private int _writeCount;
+        [Category("PLC"), Description("寫入緩衝區筆數")]
+        public int WriteBufferCount
         {
-            // 在控制項的建構函數中訂閱事件
-            // 或者在 load 事件中處理，確保 handle 已創建
-            // 只有在非設計模式（也就是執行階段）下，才去掛載這些事件。
-            if (!this.designmode)
+            get { return _writeCount; }
+            set
             {
-                this.load += (s, e) => registerwithrepository();
-                this.disposed += (s, e) => unregisterfromrepository();
-            }
-        }
-
-        private void registerwithrepository()
-        {
-            // 設計模式下不執行
-            if (this.designmode) return;
-
-            // 先移除舊的處理程序，防止重複訂閱
-            plcdatarepository.instance.datachanged -= onplcdatachanged;
-            // 再添加新的處理程序
-            plcdatarepository.instance.datachanged += onplcdatachanged;
-        }
-
-        private void unregisterfromrepository()
-        {
-            if (this.designmode) return;
-            plcdatarepository.instance.datachanged -= onplcdatachanged;
-        }
-
-        // 接收來自 repository 的資料變更通知
-        private void onplcdatachanged(object sender, plcdatachangedeventargs e)
-        {
-            if (this.designmode) return;
-            bool needsupdate = false;
-            // 檢查變更的項目中，是否有我們關心的 key
-            foreach (var changeditem in e.changeditems)
-            {
-                if (_subscribedkeys.contains(plcbuffer.makekey(changeditem)))
+                if (value < 0) return;
+                if (value != _writeCount)
                 {
-                    needsupdate = true;
-                    break;
+                    _writeCount = value;
+                    WritePlcBuffers = ResizeArray(_writePlcBuffers, value);
                 }
             }
+        }
 
-            if (needsupdate)
+        /// <summary>調整陣列長度並保留既有資料</summary>
+        private static PLCBuffer[] ResizeArray(PLCBuffer[] src, int newLen)
+        {
+            var dst = new PLCBuffer[newLen];
+            if (src != null)
+                Array.Copy(src, dst, Math.Min(src.Length, newLen));
+
+            // 確保每格都有實體，設計師才能展開編輯
+            for (int i = 0; i < newLen; i++)
+                if (dst[i] == null) dst[i] = new PLCBuffer();
+
+            return dst;
+        }
+
+
+        protected void SafeInvoke(Action uiAction)
+        {
+            if (IsHandleCreated && InvokeRequired)
             {
-                // 使用 safeinvoke 確保在 ui 執行緒上更新
-                safeinvoke(() => updatecontrolstate());
-            }
-        }
-
-        // 執行一次初始值的更新
-        private void initialupdate()
-        {
-            if (this.designmode || !this.ishandlecreated) return;
-            safeinvoke(() => updatecontrolstate());
-        }
-
-        /// <summary>
-        /// 子類別必須覆寫此方法，定義如何根據 repository 中的最新資料來更新自己的外觀。
-        /// </summary>
-        protected virtual void updatecontrolstate()
-        {
-            // 子類別實現具體邏輯
-
-        }
-
-        // safeinvoke 保持不變
-        protected void safeinvoke(action uiaction)
-        {
-            if (ishandlecreated && invokerequired)
-            {
-                try { begininvoke(uiaction); }
-                catch { /* 忽略在關閉表單時可能發生的異常 */ }
+                BeginInvoke(uiAction);
             }
             else
             {
-                // 避免在 handle 尚未建立時執行
-                if (ishandlecreated)
-                {
-                    uiaction();
-                }
+                uiAction();
             }
         }
+
 
 
 

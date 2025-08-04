@@ -6,10 +6,8 @@ using System.Data;
 using System.Linq;
 using System.Text;
 using System.Windows.Forms;
+using XO_05;
 using System.Diagnostics;
-using PlcConnection.NetH.Core;
-using PlcConnection.NetH.Infrastructure;
-
 
 namespace CustomizedControls
 {
@@ -28,6 +26,8 @@ namespace CustomizedControls
             label1.TextAlign = ContentAlignment.MiddleCenter;
             label1.Font = new Font("Consolas", 12, FontStyle.Bold);
             this.label1.Text = "1234.5";
+ 
+
 
         }
 
@@ -38,22 +38,74 @@ namespace CustomizedControls
             set { label1.Text = value;}
         }
 
-        protected override void UpdateControlState()
+        /// <summary>
+        /// 每當 MyInfoPanel 的 Font 屬性被變更時，這個方法就會被觸發。
+        /// </summary>
+        protected override void OnFontChanged(EventArgs e)
         {
-            if (this.DesignMode) return;
-            // 如果沒有設定關聯的 PLC Key，就不執行任何操作
-            if (PlcKeys == null || PlcKeys.Length == 0) return;
+            // 呼叫基底類別的實作
+            base.OnFontChanged(e);
 
-            // 我們約定，ValueBox 只關心 PlcKeys 列表中的第一個 Key
-            string mainKey = PlcKeys[0];
-
-            // 從「單一事實來源」獲取最新的資料
-            PLCBuffer buffer = PlcDataRepository.Instance.GetBuffer(mainKey);
-
-            // 更新 UI
-            this.Value = FormatWithDecimal(buffer.Value, _decimalPlaces);
+            // 將本身的 Font 屬性「同步」到內部的 label1 元件上
+            if (this.label1 != null)
+            {
+                this.label1.Font = this.Font;
+            }
         }
-     
+
+        public override PLCBuffer[] ReadPlcBuffers
+        {
+            get { return _readPlcBuffers; }
+            set
+            {
+                if (value == _readPlcBuffers) return;
+                Unhook(_readPlcBuffers);
+                _readPlcBuffers = value ?? new PLCBuffer[0];
+                Hook(_readPlcBuffers);
+            }
+
+        }
+
+        private void Hook(PLCBuffer[] bufs)
+        {
+            foreach (var b in bufs)
+            {
+                b.PropertyChanged += PLCBuffer_PropertyChanged;
+            }
+        }
+
+        private void Unhook(PLCBuffer[] bufs)
+        {
+            foreach (var b in bufs)
+            {
+                b.PropertyChanged -= PLCBuffer_PropertyChanged;
+            }
+        }
+
+
+        private void PLCBuffer_PropertyChanged(object sender, PropertyChangedEventArgs e)
+        {
+            if (e.PropertyName != "Value") return;
+            SafeInvoke
+            (
+                () =>
+                {
+                    var src = (PLCBuffer)sender;
+                    foreach (var p in _readPlcBuffers)
+                    {
+                        if (PLCBuffer.MakeKey(src) == PLCBuffer.MakeKey(p))
+                        {
+                            p.Value = src.Value;
+                        }
+                    }
+
+                    UpdateValue();
+
+                }
+
+            );
+        }
+
 
         private int _decimalPlaces = 0;
         [Category("Display"),Description("數值顯示的小數位數")]
@@ -65,12 +117,18 @@ namespace CustomizedControls
             {
                 if (value < 0) value = 0;
                 _decimalPlaces = value;
-                // 當小數位數改變時，也立即更新顯示
-                UpdateControlState();
+                UpdateValue();
             }
         
         }
 
+        private void UpdateValue()
+        {
+            if (_readPlcBuffers == null || _readPlcBuffers.Length == 0) return;
+            int raw = _readPlcBuffers[0].Value;
+            Value = FormatWithDecimal(raw, _decimalPlaces);
+
+        }
 
         private string FormatWithDecimal(int raw, int _decimalPlaces)
         {
