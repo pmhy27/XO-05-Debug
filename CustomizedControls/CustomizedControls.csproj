@@ -21,6 +21,7 @@
     <DefineConstants>DEBUG;TRACE</DefineConstants>
     <ErrorReport>prompt</ErrorReport>
     <WarningLevel>4</WarningLevel>
+    <PlatformTarget>x86</PlatformTarget>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
     <DebugType>pdbonly</DebugType>
@@ -42,24 +43,28 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="BitLampBase\BitLampBase .cs">
+      <SubType>UserControl</SubType>
+    </Compile>
     <Compile Include="CircleLamp1.cs">
       <SubType>Component</SubType>
     </Compile>
     <Compile Include="Class1.cs" />
-    <Compile Include="LampButton1.cs">
+    <Compile Include="BitLampBase\LampButton1.cs">
       <SubType>UserControl</SubType>
     </Compile>
-    <Compile Include="LampButton1.Designer.cs">
+    <Compile Include="BitLampBase\LampButton1.Designer.cs">
       <DependentUpon>LampButton1.cs</DependentUpon>
     </Compile>
     <Compile Include="LampLabel1.cs">
       <SubType>Component</SubType>
     </Compile>
+    <Compile Include="PlcInteractable.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
-    <Compile Include="SquareLamp1.cs">
+    <Compile Include="BitLampBase\SquareLamp1.cs">
       <SubType>UserControl</SubType>
     </Compile>
-    <Compile Include="SquareLamp1.Designer.cs">
+    <Compile Include="BitLampBase\SquareLamp1.Designer.cs">
       <DependentUpon>SquareLamp1.cs</DependentUpon>
     </Compile>
     <Compile Include="ValueBox1.cs">
@@ -70,15 +75,21 @@
     </Compile>
   </ItemGroup>
   <ItemGroup>
-    <EmbeddedResource Include="LampButton1.resx">
+    <EmbeddedResource Include="BitLampBase\LampButton1.resx">
       <DependentUpon>LampButton1.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="SquareLamp1.resx">
+    <EmbeddedResource Include="BitLampBase\SquareLamp1.resx">
       <DependentUpon>SquareLamp1.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="ValueBox1.resx">
       <DependentUpon>ValueBox1.cs</DependentUpon>
     </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\PlcConnection.NetH\PlcConnection.NetH.csproj">
+      <Project>{4D4E9F2C-D066-4D62-834F-752E0A6876E3}</Project>
+      <Name>PlcConnection.NetH</Name>
+    </ProjectReference>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 

@@ -7,6 +7,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CustomizedControls", "Custo
 EndProject
 Project("{F184B08F-C81C-45F6-A57F-5ABD9991F28F}") = "MELSECNETH_Lib", "MELSECNETH_Lib\MELSECNETH_Lib.vbproj", "{1B9F4F54-EB0A-4004-9669-3C1A0AB8603E}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PlcConnection.NetH", "PlcConnection.NetH\PlcConnection.NetH.csproj", "{4D4E9F2C-D066-4D62-834F-752E0A6876E3}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -47,6 +49,16 @@ Global
 		{1B9F4F54-EB0A-4004-9669-3C1A0AB8603E}.Release|Mixed Platforms.ActiveCfg = Release|Any CPU
 		{1B9F4F54-EB0A-4004-9669-3C1A0AB8603E}.Release|Mixed Platforms.Build.0 = Release|Any CPU
 		{1B9F4F54-EB0A-4004-9669-3C1A0AB8603E}.Release|x86.ActiveCfg = Release|Any CPU
+		{4D4E9F2C-D066-4D62-834F-752E0A6876E3}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{4D4E9F2C-D066-4D62-834F-752E0A6876E3}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{4D4E9F2C-D066-4D62-834F-752E0A6876E3}.Debug|Mixed Platforms.ActiveCfg = Debug|Any CPU
+		{4D4E9F2C-D066-4D62-834F-752E0A6876E3}.Debug|Mixed Platforms.Build.0 = Debug|Any CPU
+		{4D4E9F2C-D066-4D62-834F-752E0A6876E3}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{4D4E9F2C-D066-4D62-834F-752E0A6876E3}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{4D4E9F2C-D066-4D62-834F-752E0A6876E3}.Release|Any CPU.Build.0 = Release|Any CPU
+		{4D4E9F2C-D066-4D62-834F-752E0A6876E3}.Release|Mixed Platforms.ActiveCfg = Release|Any CPU
+		{4D4E9F2C-D066-4D62-834F-752E0A6876E3}.Release|Mixed Platforms.Build.0 = Release|Any CPU
+		{4D4E9F2C-D066-4D62-834F-752E0A6876E3}.Release|x86.ActiveCfg = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

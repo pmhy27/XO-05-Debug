@@ -11,7 +11,8 @@
     <RootNamespace>XO_05</RootNamespace>
     <AssemblyName>XO-05</AssemblyName>
     <TargetFrameworkVersion>v4.0</TargetFrameworkVersion>
-    <TargetFrameworkProfile>Client</TargetFrameworkProfile>
+    <TargetFrameworkProfile>
+    </TargetFrameworkProfile>
     <FileAlignment>512</FileAlignment>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|x86' ">
@@ -50,7 +51,8 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="IpageLifecycle.cs" />
+    <Compile Include="DefaultSettings\PlcConnectionParameter.cs" />
+    <Compile Include="EventArgs.cs" />
     <Compile Include="Main.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -58,6 +60,9 @@
       <DependentUpon>Main.cs</DependentUpon>
     </Compile>
     <Compile Include="NetHConnection.cs" />
+    <Compile Include="Page.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
     <Compile Include="PageControls\BoardExitancePageControl.cs">
       <SubType>UserControl</SubType>
     </Compile>
@@ -100,11 +105,11 @@
     <Compile Include="PageControls\TempMonitorPageControl.Designer.cs">
       <DependentUpon>TempMonitorPageControl.cs</DependentUpon>
     </Compile>
-    <Compile Include="PagesControl.cs" />
+    <Compile Include="PagesList.cs" />
     <Compile Include="PageTools.cs" />
     <Compile Include="PlcConnectionManager.cs" />
-    <Compile Include="PlcDataReader.cs" />
     <Compile Include="PlcMappingInfo.cs" />
+    <Compile Include="PlcPollingEngine.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <EmbeddedResource Include="Main.resx">
@@ -140,7 +145,9 @@
     <Compile Include="Properties\Resources.Designer.cs">
       <AutoGen>True</AutoGen>
       <DependentUpon>Resources.resx</DependentUpon>
+      <DesignTime>True</DesignTime>
     </Compile>
+    <None Include="app.config" />
     <None Include="Properties\Settings.settings">
       <Generator>SettingsSingleFileGenerator</Generator>
       <LastGenOutput>Settings.Designer.cs</LastGenOutput>
@@ -155,6 +162,10 @@
     <ProjectReference Include="..\CustomizedControls\CustomizedControls.csproj">
       <Project>{9C6BA73A-E40A-4533-A55B-CDCF29B003F9}</Project>
       <Name>CustomizedControls</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\PlcConnection.NetH\PlcConnection.NetH.csproj">
+      <Project>{4D4E9F2C-D066-4D62-834F-752E0A6876E3}</Project>
+      <Name>PlcConnection.NetH</Name>
     </ProjectReference>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
